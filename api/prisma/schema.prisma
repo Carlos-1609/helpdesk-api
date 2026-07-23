@@ -1,0 +1,69 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model User{
+  id String @id @default(cuid())
+  username String @unique
+  passwordHash String
+  roleId String
+  role UserRole @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+  isActive Boolean @default(true)
+  tickets Ticket[]
+}
+
+model UserRole{
+  id String @id @default(cuid())
+  role String @unique
+  users User[]
+}
+
+model Ticket {
+  id String @id @default(cuid())
+  title String
+  description String
+  createdById String
+  createdBy User @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  status TicketStatus @default(OPEN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  priority TicketPriority @default(MEDIUM)
+  categoryId String
+  ticketCategory TicketCategory @relation(fields: [categoryId], references: [id])
+
+
+  @@index([createdById])
+}
+
+
+model TicketCategory{
+  id String @id @default(cuid())
+  category String @unique
+  tickets Ticket[]
+
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  HIGH
+  MEDIUM
+  LOW
+}
