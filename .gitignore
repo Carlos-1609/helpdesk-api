@@ -1,0 +1,15 @@
+.DS_Store
+**/node_modules/
+**/.env
+!**/.env.example
+**/dist/
+**/coverage/
+
+# Generated Prisma Client
+api/generated/prisma/
+
+# Local AI-tool metadata
+api/.agents/
+api/.claude/
+api/.windsurf/
+api/skills-lock.json
